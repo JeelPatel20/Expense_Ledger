@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper-light text-ink900 font-sans antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-night-bg text-night-text;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  /* Tabular numbers everywhere data appears — the ledger's signature voice */
+  .num {
+    @apply font-mono tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Faint horizontal ledger-rule texture, used sparingly as background */
+  .ledger-texture {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 39px,
+      rgba(11, 18, 16, 0.045) 39px,
+      rgba(11, 18, 16, 0.045) 40px
+    );
+  }
+  .dark .ledger-texture {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 39px,
+      rgba(231, 239, 236, 0.06) 39px,
+      rgba(231, 239, 236, 0.06) 40px
+    );
+  }
+
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/40;
+  }
+  .dark .glass {
+    @apply bg-night-card/50 backdrop-blur-xl border border-white/5;
+  }
+
+  .container-page {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

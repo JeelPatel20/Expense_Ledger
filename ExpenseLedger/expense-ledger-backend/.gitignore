@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+db.sqlite3
+media/
+staticfiles/
+apps/ml/pipeline/artifacts/*
+!apps/ml/pipeline/artifacts/.gitkeep
+!apps/ml/pipeline/artifacts/*/
+*.log
+.DS_Store
